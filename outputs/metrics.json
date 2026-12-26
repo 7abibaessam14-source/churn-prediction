@@ -1,0 +1,25 @@
+{
+  "dataset": "IBM Telco Customer Churn (7,043 customers)",
+  "best_model": "XGBoost",
+  "cv_roc_auc": {
+    "Logistic Regression": 0.846,
+    "Random Forest": 0.8452,
+    "XGBoost": 0.847
+  },
+  "test_roc_auc": 0.8442,
+  "test_pr_auc": 0.6622,
+  "test_precision_at_0.5": 0.5192,
+  "test_recall_at_0.5": 0.7941,
+  "plain_logistic_regression_test_roc_auc": 0.8421,
+  "churn_rate_test": 0.2654,
+  "top_shap_features": {
+    "cat__Contract_Month-to-month": 0.6552,
+    "num__tenure": 0.4582,
+    "num__MonthlyCharges": 0.2585,
+    "cat__OnlineSecurity_No": 0.2548,
+    "cat__InternetService_Fiber optic": 0.2404,
+    "num__TotalCharges": 0.2041,
+    "cat__TechSupport_No": 0.1821,
+    "cat__PaymentMethod_Electronic check": 0.1818
+  }
+}
