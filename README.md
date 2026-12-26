@@ -27,15 +27,25 @@ Month-to-month contract (0.66), short tenure (0.46), high monthly charges, no on
 
 ## Run it
 ```
-py -m pip install pandas scikit-learn xgboost shap matplotlib joblib pytest
-py src/churn.py        # trains, evaluates, writes outputs/
-py -m pytest -q        # 4 tests
+py -m pip install pandas scikit-learn xgboost shap matplotlib joblib streamlit pytest
+py src/churn.py                  # trains, evaluates, writes outputs/
+py -m pytest -q                  # 9 tests
+py -m streamlit run app.py       # opens the dashboard
 ```
+
+## Dashboard
+Enter a customer on the left (contract, tenure, charges, services...) and the page shows the churn probability, a risk level, and a SHAP bar chart of what pushes **this** customer toward or away from leaving. Below it are the model's real test metrics.
+
+![dashboard](outputs/dashboard.jpg)
+
+Checked by running it: for the default customer (5 months, month-to-month, fiber, 85 monthly) it shows 86.6%; changing only the contract to "Two year" drops it to 33.8%. Notes: total charges are estimated as months x monthly charge, and phone/internet add-ons are set to "No ... service" automatically when that service is "No". It is a learning demo, not a tool for real business decisions.
 
 ## Files
 - `src/churn.py` - the whole pipeline.
-- `tests/test_churn.py` - cleaning, stratified split, probabilities and unseen categories, model beats chance on unseen data.
-- `outputs/` - model, `metrics.json`, `shap_summary.png`.
+- `src/explain.py` - dashboard logic (prediction, input clean-up, per-customer SHAP).
+- `app.py` - the Streamlit dashboard.
+- `tests/` - cleaning, stratified split, unseen categories, model beats chance; dashboard logic (risky vs loyal customer, consistent inputs, SHAP direction).
+- `outputs/` - model, `metrics.json`, `shap_summary.png`, `dashboard.jpg`.
 
 ## Limits
 - One public dataset, one random split (no time ordering, so it does not show how the model ages).
